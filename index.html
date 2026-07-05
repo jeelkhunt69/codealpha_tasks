@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snippy - URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1>Snippy</h1>
+        <p class="subtitle">Turn long links into short ones.</p>
+      </header>
+
+      {% if error %}
+      <div class="error-banner">{{ error }}</div>
+      {% endif %}
+
+      <div class="card">
+        <div class="input-group">
+          <input type="text" id="longUrl"
+            placeholder="Paste your long URL here (https://...)" />
+        </div>
+        <div class="input-group">
+          <input type="text" id="customCode"
+            placeholder="Custom short code (optional)" />
+        </div>
+        <button id="shortenBtn">Shorten it</button>
+
+        <div id="result" class="result hidden">
+          <p>Your short link:</p>
+          <div class="short-link-box">
+            <a id="shortLink" href="#" target="_blank"></a>
+            <button id="copyBtn">Copy</button>
+          </div>
+          <p class="stats" id="statsLine"></p>
+        </div>
+
+        <div id="errorBox" class="error-box hidden"></div>
+      </div>
+
+      <div class="card history-card">
+        <h2>Recent links</h2>
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Short code</th>
+              <th>Original URL</th>
+              <th>Clicks</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
